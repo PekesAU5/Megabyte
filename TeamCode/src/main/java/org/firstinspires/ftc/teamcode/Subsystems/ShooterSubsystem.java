@@ -21,5 +21,7 @@ public class ShooterSubsystem {
     }
     public double getPower(){ return ShooterMotor.getPower(); }
 
-
+    public double getEncoder(){
+        return ShooterMotor.getCurrentPosition();
+    }
     }

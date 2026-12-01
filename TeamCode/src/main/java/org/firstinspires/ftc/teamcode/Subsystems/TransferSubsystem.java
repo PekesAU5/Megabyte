@@ -17,6 +17,7 @@ public class TransferSubsystem {
 
     private final DcMotor motor;
 
+    private ElapsedTime runtime = new ElapsedTime();
     public TransferSubsystem(HardwareMap hw) {
         leftServo = hw.get(Servo.class, "transferservo");
         motor = hw.get(DcMotor.class, "transfer");
@@ -52,9 +53,11 @@ public class TransferSubsystem {
     }
 
     public void OPEN() {
-        setPositionDegrees(0);
+
+        setPositionDegrees(TransferConstants.SERVO_OPEN);
+
     }
-    public void CLOSE(){ setPositionDegrees(40);}
+    public void CLOSE(){ setPositionDegrees(TransferConstants.SERVO_CLOSE);}
 
 
 }
