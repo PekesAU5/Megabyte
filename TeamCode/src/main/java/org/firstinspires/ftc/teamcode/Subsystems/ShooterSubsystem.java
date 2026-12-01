@@ -1,11 +1,8 @@
 package org.firstinspires.ftc.teamcode.Subsystems;
 
-import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.gamepad1;
-
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
-
-import org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion;
 
 public class ShooterSubsystem {
 
@@ -13,6 +10,7 @@ public class ShooterSubsystem {
 
     public ShooterSubsystem(HardwareMap hw){
         ShooterMotor = hw.get(DcMotor.class, "shooter");
+        ShooterMotor.setDirection(DcMotorSimple.Direction.REVERSE);
     }
 
     public void setShooterPower(double shooterpower) {

@@ -49,6 +49,11 @@ public class DriveSubsystem {
         blDrive /= max;
         frDrive /= max;
         brDrive /= max;
+
+        frontLeftDrive.setPower(flDrive);
+        frontRightDrive.setPower(frDrive);
+        backLeftDrive.setPower(blDrive);
+        backRightDrive.setPower(brDrive);
     }
 
     public void stop() {

@@ -1,8 +1,7 @@
 package org.firstinspires.ftc.teamcode.Subsystems;
 
-import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.gamepad1;
-
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 
@@ -25,17 +24,22 @@ public class IntakeSubsystem {
         leftflowerServo = hw.get(Servo.class, "lservo");
         rightflowerServo = hw.get(Servo.class, "rservo");
 
-        rightflowerServo.setDirection(Servo.Direction.REVERSE);
+        intakeMotor.setDirection(DcMotorSimple.Direction.REVERSE);
+
+        leftflowerServo.setDirection(Servo.Direction.REVERSE);
+
+        leftflowerServo.scaleRange(0, 1);
+        rightflowerServo.scaleRange(0, 1);
     }
 
-    public void setPositionDegrees(double degrees){
+    public void setPositionDegrees(double degrees, Servo servo){
         double pos = Math.max(0.0,
                 Math.min(1.0,degrees/ IntakeConstants.SERVO_MAX));
-        leftflowerServo.setPosition(pos);
-        rightflowerServo.setPosition(pos);
+        servo.setPosition(pos);
     }
     public void resetservo(){
-        setPositionDegrees(0);
+        setPositionDegrees(0, leftflowerServo);
+        setPositionDegrees(0, rightflowerServo);
     }
 
     public void setPower(double power) { intakeMotor.setPower(power); }
@@ -44,10 +48,12 @@ public class IntakeSubsystem {
     public void out(double power) { intakeMotor.setPower(-Math.abs(power)); }
 
     public void UP(){
-        setPositionDegrees(0);
+        setPositionDegrees(0, leftflowerServo);
+        setPositionDegrees(0, rightflowerServo);
     }
     public void DOWN(){
-        setPositionDegrees(78);
+        setPositionDegrees(90, leftflowerServo);
+        setPositionDegrees(90, rightflowerServo);
     }
     public void stop()            { intakeMotor.setPower(0); }
 }
