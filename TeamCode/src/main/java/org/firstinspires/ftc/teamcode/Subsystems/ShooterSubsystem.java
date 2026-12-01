@@ -21,5 +21,11 @@ public class ShooterSubsystem {
     }
     public double getPower(){ return ShooterMotor.getPower(); }
 
+    public void activateShooter(){
+        ShooterMotor.setPower(0.7);
+    }
 
-}
+    }
+
+
+

@@ -19,6 +19,7 @@ public class MegabyteCodeTest extends LinearOpMode {
 
 robot.transfer.resetServo();
 robot.intake.resetservo();
+
         waitForStart();
 
         while(opModeIsActive()) {
