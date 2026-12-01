@@ -7,6 +7,6 @@ public class TransferConstants {
     public static double SERVO_ANGLE_UP= 60;
     public static double SERVO_ANGLE_DOWN= 0;
 
-    public static double TRANSFER_ACTIVE = 0.95;
+    public static double TRANSFER_ACTIVE = 1;
     public static double TRANSFER_REVERSE = -0.6;
 }

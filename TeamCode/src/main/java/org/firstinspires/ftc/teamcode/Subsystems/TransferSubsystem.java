@@ -8,20 +8,22 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.teamcode.Ground.TransferConstants;
-
+import com.qualcomm.robotcore.util.ElapsedTime;
 public class TransferSubsystem {
     public static final double SERVO_CLOSE = 0;
     public static final double SERVO_OPEN = 300;
     private final Servo leftServo;
 
     private final DcMotor motor;
+    private ElapsedTime runtime = new ElapsedTime();
     public TransferSubsystem(HardwareMap hw) {
         leftServo = hw.get(Servo.class, "transferservo");
         motor = hw.get(DcMotor.class, "transfer");
 
 
-        leftServo.setDirection(Servo.Direction.FORWARD);
-        leftServo.scaleRange(0, 300);
+        leftServo.setDirection(Servo.Direction.REVERSE);
+        setServoAngle(90);
+
     }
 
     public void resetServo() {
@@ -50,8 +52,10 @@ public class TransferSubsystem {
         leftServo.setPosition(pos);
     }
 
-    public void OPEN() {setServoAngle(SERVO_OPEN);}
-    public void CLOSE(){ setServoAngle(SERVO_CLOSE);}
+    public void OPEN() {
+        leftServo.setPosition(0.);
+    }
+    public void CLOSE(){ leftServo.setPosition(0.7);}
 
 
 }

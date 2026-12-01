@@ -25,19 +25,28 @@ robot.intake.resetservo();
             robot.drive.drive(-gamepad1.left_stick_y, gamepad1.left_stick_x * DriveSubsystem.STRAFE, -gamepad1.right_stick_x);
 
             if (gamepad1.left_bumper) {
-                robot.intake.setPower(0.6);
+                robot.intake.setPower(0.5);
                 robot.transfer.reverseTransfer();
 
 
             } else if(gamepad1.left_trigger > 0.2) {
-                robot.intake.setPower(-gamepad1.left_trigger*0.7);
+                robot.intake.setPower(-0.5);
                 robot.transfer.activateTransfer();
+
             }else{
                 robot.intake.stop();
                 robot.transfer.stopTransfer();
             }
 
-            robot.shooter.setShooterPower(gamepad1.right_trigger);
+            if (gamepad1.right_trigger> 0.2) {
+                robot.shooter.setShooterPower(0.7);
+                robot.transfer.activateTransfer();
+                robot.transfer.OPEN();
+            }
+            else{
+                robot.shooter.setShooterPower(0);
+                robot.transfer.CLOSE();
+            }
 
 
             if (gamepad1.x) {

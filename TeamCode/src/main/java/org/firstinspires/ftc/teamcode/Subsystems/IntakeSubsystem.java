@@ -28,8 +28,8 @@ public class IntakeSubsystem {
 
         leftflowerServo.setDirection(Servo.Direction.REVERSE);
 
-        leftflowerServo.scaleRange(0, 135);
-        rightflowerServo.scaleRange(0, 135);
+        leftflowerServo.scaleRange(0, 1);
+        rightflowerServo.scaleRange(0, 1);
     }
 
     public void setPositionDegrees(double degrees, Servo servo){
