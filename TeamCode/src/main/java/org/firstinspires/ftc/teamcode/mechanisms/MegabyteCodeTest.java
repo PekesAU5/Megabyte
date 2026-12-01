@@ -22,7 +22,7 @@ robot.intake.resetservo();
         waitForStart();
 
         while(opModeIsActive()) {
-            robot.drive.drive(-gamepad1.left_stick_y, gamepad1.left_stick_x * DriveSubsystem.STRAFE, -gamepad1.right_stick_x);
+            robot.drive.drive(gamepad1.left_stick_y, -gamepad1.left_stick_x * DriveSubsystem.STRAFE, gamepad1.right_stick_x);
 
             if (gamepad1.left_bumper) {
                 robot.intake.setPower(0.5);
