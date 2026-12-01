@@ -6,6 +6,8 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
+import org.firstinspires.ftc.teamcode.Ground.IntakeConstants;
+import org.firstinspires.ftc.teamcode.Ground.ShooterConstants;
 import org.firstinspires.ftc.teamcode.Subsystems.Robot;
 import org.firstinspires.ftc.teamcode.Subsystems.ShooterSubsystem;
 
@@ -191,8 +193,7 @@ public class AutonomousTest extends LinearOpMode {
     }
     public void ActivateShoot(){
 
-        robot.shooter.activateShooter();
-
+        robot.shooter.setShooterPower(ShooterConstants.SHOOTER_POWER);
     }
     public void ActivateTransfer(){
 
@@ -202,9 +203,8 @@ public class AutonomousTest extends LinearOpMode {
     public void ActivateIntake(){
 
         robot.intake.UP();
-        robot.intake.in(0.6);
+        robot.intake.in(IntakeConstants.INTAKE_MOTOR_POWER);
     }
-
 
 
 }
