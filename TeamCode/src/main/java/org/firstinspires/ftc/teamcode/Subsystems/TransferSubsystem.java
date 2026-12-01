@@ -28,7 +28,7 @@ public class TransferSubsystem {
     }
 
     public void resetServo() {
-        setPositionDegrees(70);
+        setPositionDegrees(0);
     }
 
 
@@ -52,7 +52,7 @@ public class TransferSubsystem {
     }
 
     public void OPEN() {
-        setPositionDegrees(60);
+        setPositionDegrees(0);
     }
     public void CLOSE(){ setPositionDegrees(40);}
 

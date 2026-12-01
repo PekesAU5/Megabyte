@@ -46,7 +46,7 @@ public class MegabyteCodeTest extends LinearOpMode {
             }
             else{
                 robot.shooter.setShooterPower(0);
-                robot.transfer.CLOSE();
+                robot.transfer.OPEN();
             }
 
 
