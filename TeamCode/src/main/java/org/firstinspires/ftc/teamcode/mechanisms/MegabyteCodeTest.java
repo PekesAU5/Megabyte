@@ -17,8 +17,8 @@ public class MegabyteCodeTest extends LinearOpMode {
         telemetry.addData("Status", "Robot Initialized");
         telemetry.update();
 
-robot.transfer.resetServo();
-robot.intake.resetservo();
+        robot.transfer.resetServo();
+        robot.intake.resetservo();
 
         waitForStart();
 
@@ -63,11 +63,11 @@ robot.intake.resetservo();
             }
         }
 
-            robot.stopAll();
+        robot.stopAll();
 
-
-        }
 
     }
+
+}
 
 

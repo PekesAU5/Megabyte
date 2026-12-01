@@ -52,7 +52,7 @@ public class TransferSubsystem {
     }
 
     public void OPEN() {
-setPositionDegrees(60);
+        setPositionDegrees(60);
     }
     public void CLOSE(){ setPositionDegrees(40);}
 
