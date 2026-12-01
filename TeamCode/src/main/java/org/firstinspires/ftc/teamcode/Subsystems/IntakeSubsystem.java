@@ -44,7 +44,7 @@ public class IntakeSubsystem {
 
     public void setPower(double power) { intakeMotor.setPower(power); }
 
-    public void in(double power)  { intakeMotor.setPower(Math.abs(power)); }
+    public void in(double power) { intakeMotor.setPower(Math.abs(power)); }
     public void out(double power) { intakeMotor.setPower(-Math.abs(power)); }
 
     public void UP(){
@@ -55,5 +55,5 @@ public class IntakeSubsystem {
         setPositionDegrees(90, leftflowerServo);
         setPositionDegrees(90, rightflowerServo);
     }
-    public void stop()            { intakeMotor.setPower(0); }
+    public void stop(){ intakeMotor.setPower(0); }
 }

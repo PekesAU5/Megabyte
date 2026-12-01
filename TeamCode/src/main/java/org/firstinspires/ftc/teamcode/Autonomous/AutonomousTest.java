@@ -3,7 +3,11 @@ package org.firstinspires.ftc.teamcode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.util.ElapsedTime;
+
+import org.firstinspires.ftc.teamcode.Subsystems.Robot;
+import org.firstinspires.ftc.teamcode.Subsystems.ShooterSubsystem;
 
 @Autonomous (name ="AutonomousTest", group = "LinearOpMode")
 public class AutonomousTest extends LinearOpMode {
@@ -23,6 +27,8 @@ public class AutonomousTest extends LinearOpMode {
 
      */
     private ElapsedTime runtime = new ElapsedTime();
+    Robot robot= new Robot(hardwareMap);
+
     static final double COUNTS_PER_MOTOR_REV = 537.7;   // goBILDA 5203, 19.2:1 (includes the gearbox)
     static final double DRIVE_GEAR_REDUCTION = 1.0;     // only change if you add gears/belts after the motor
     static final double WHEEL_DIAMETER_CM = 9.6;        // 96 mm wheel
@@ -30,6 +36,7 @@ public class AutonomousTest extends LinearOpMode {
             (COUNTS_PER_MOTOR_REV * DRIVE_GEAR_REDUCTION) / (Math.PI * WHEEL_DIAMETER_CM);
     static final double DRIVE_SPEED = 0.6;
     static final double TURN_SPEED = 0.5;
+    static final double STRAFE_SPEED= 0.6;
 
     @Override
     public void runOpMode(){
@@ -81,15 +88,25 @@ public class AutonomousTest extends LinearOpMode {
 
         // Step through each leg of the path,
         // Note: Reverse movement is obtained by setting a negative distance (not speed)
+        // TILES: 24 in. by 24 in. by 0.59 in. (60.95 cm by 60.95 cm by 1.50 cm)
+        // FIElD: 144 in. by 144 in. (365.75 cm by 365.75 cm)
+        // ALLIANCE AREA: 97 in. (246.40 cm) wide by 54 in. (137.15 cm)
+        // LOADING ZONE: 23 in. (58.40 cm) wide by 11 in. (27.95 cm)
+        // GARDEN: 23 in. (58.40 cm) by 2 in. (5.10 cm) wide
 
-        encoderDrive(DRIVE_SPEED,48,  48, 48, 48,5);  // S1: Forward 47 cm with 5 Sec timeout
-        encoderDrive(TURN_SPEED,   12, -12, 12,-12,4.0);  // S2: Turn Right 12 cm with 4 Sec timeout
-        encoderDrive(DRIVE_SPEED, -24, -24, -24,-24,4.0);  // S3: Reverse 24 cm with 4 Sec timeout
-
+        encoderDrive(DRIVE_SPEED,202,  202, 202, 202,2);  // S1: Forward 47 cm with 5 Sec timeout
+        encoderDrive(STRAFE_SPEED,   -152.375, 152.375, 152.375,-152.375,4);  // S2: Turn Right 12 cm with 4 Sec timeout
+        encoderDrive(DRIVE_SPEED, 30.475, 30.475, 30.475,30.475,4);  // S3: Reverse 24 cm with 4 Sec timeout
 
         telemetry.addData("Path", "Complete");
         telemetry.update();
         sleep(1000);  // pause to display final telemetry message.
+
+        ActivateShoot();
+        sleep(2000);
+        ActivateTransfer();
+        sleep(4000 );
+
     }
 
     /*
@@ -172,4 +189,22 @@ public class AutonomousTest extends LinearOpMode {
             sleep(250);   // optional pause after each move.
         }
     }
+    public void ActivateShoot(){
+
+        robot.shooter.activateShooter();
+
+    }
+    public void ActivateTransfer(){
+
+        robot.transfer.OPEN();
+        robot.transfer.activateTransfer();
+    }
+    public void ActivateIntake(){
+
+        robot.intake.UP();
+        robot.intake.in(0.6);
+    }
+
+
+
 }
