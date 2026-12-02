@@ -1,7 +1,9 @@
 package org.firstinspires.ftc.teamcode.Subsystems;
 
-import static org.firstinspires.ftc.teamcode.Ground.TransferConstants.TRANSFER_ACTIVE;
+
+import static org.firstinspires.ftc.teamcode.Ground.TransferConstants.TRANSFER_INTAKEPOWER;
 import static org.firstinspires.ftc.teamcode.Ground.TransferConstants.TRANSFER_REVERSE;
+import static org.firstinspires.ftc.teamcode.Ground.TransferConstants.TRANSFER_SHOOTPOWER;
 
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.HardwareMap;
@@ -28,14 +30,18 @@ public class TransferSubsystem {
 
     }
 
+    public void activateIntakeTransfer() {
+        motor.setPower(TRANSFER_INTAKEPOWER);
+    }
     public void resetServo() {
         setPositionDegrees(0);
     }
 
 
-    public void activateTransfer() {
-        motor.setPower(TRANSFER_ACTIVE);
+    public void activateShootTransfer() {
+        motor.setPower(TRANSFER_SHOOTPOWER);
     }
+
 
     public void reverseTransfer() {
         motor.setPower(TRANSFER_REVERSE);
