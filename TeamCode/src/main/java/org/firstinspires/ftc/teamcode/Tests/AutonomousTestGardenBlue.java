@@ -13,7 +13,7 @@ import org.firstinspires.ftc.teamcode.Subsystems.ShooterSubsystem;
 
 @Autonomous (name ="AutonomousTest", group = "LinearOpMode")
 public class AutonomousTest extends LinearOpMode {
-    Robot robot;
+
     private DcMotor frontLeftDrive = null;
     private DcMotor backLeftDrive = null;
     private DcMotor frontRightDrive = null;
@@ -29,7 +29,7 @@ public class AutonomousTest extends LinearOpMode {
 
      */
     private ElapsedTime runtime = new ElapsedTime();
-
+    Robot robot= new Robot(hardwareMap);
 
     static final double COUNTS_PER_MOTOR_REV = 537.7;   // goBILDA 5203, 19.2:1 (includes the gearbox)
     static final double DRIVE_GEAR_REDUCTION = 1.0;     // only change if you add gears/belts after the motor
@@ -42,7 +42,6 @@ public class AutonomousTest extends LinearOpMode {
 
     @Override
     public void runOpMode(){
-        robot = new Robot(hardwareMap);
         frontRightDrive = hardwareMap.get(DcMotor.class, "fr");
         backRightDrive = hardwareMap.get(DcMotor.class, "br");
         frontLeftDrive = hardwareMap.get(DcMotor.class, "fl");
@@ -199,7 +198,7 @@ public class AutonomousTest extends LinearOpMode {
     public void ActivateTransfer(){
 
         robot.transfer.OPEN();
-        robot.transfer.activateShootTransfer();
+        robot.transfer.activateTransfer();
     }
     public void ActivateIntake(){
 
