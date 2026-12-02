@@ -1,15 +1,13 @@
-package org.firstinspires.ftc.teamcode.Autonomous;
+package org.firstinspires.ftc.teamcode.Tests.AutonomousGardenBlue;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
-import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.Ground.IntakeConstants;
 import org.firstinspires.ftc.teamcode.Ground.ShooterConstants;
 import org.firstinspires.ftc.teamcode.Subsystems.Robot;
-import org.firstinspires.ftc.teamcode.Subsystems.ShooterSubsystem;
 
 @Autonomous (name ="AutonomousTest", group = "LinearOpMode")
 public class AutonomousTest extends LinearOpMode {
@@ -198,7 +196,7 @@ public class AutonomousTest extends LinearOpMode {
     public void ActivateTransfer(){
 
         robot.transfer.OPEN();
-        robot.transfer.activateTransfer();
+        robot.transfer.activateShootTransfer();
     }
     public void ActivateIntake(){
 
