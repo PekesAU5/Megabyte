@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.Tests.AutonomousGardenBlue;
+package org.firstinspires.ftc.teamcode.Tests;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
@@ -34,9 +34,9 @@ public class AutonomousTest extends LinearOpMode {
     static final double WHEEL_DIAMETER_CM = 9.6;        // 96 mm wheel
     static final double TICKS_PER_CM =
             (COUNTS_PER_MOTOR_REV * DRIVE_GEAR_REDUCTION) / (Math.PI * WHEEL_DIAMETER_CM);
-    static final double DRIVE_SPEED = 0.6;
+    static final double DRIVE_SPEED = 0.4;
     static final double TURN_SPEED = 0.5;
-    static final double STRAFE_SPEED= 0.6;
+    static final double STRAFE_SPEED= 0.4;
 
     @Override
     public void runOpMode(){
@@ -93,10 +93,24 @@ public class AutonomousTest extends LinearOpMode {
         // ALLIANCE AREA: 97 in. (246.40 cm) wide by 54 in. (137.15 cm)
         // LOADING ZONE: 23 in. (58.40 cm) wide by 11 in. (27.95 cm)
         // GARDEN: 23 in. (58.40 cm) by 2 in. (5.10 cm) wide
+        // ROBOT SIZES: 44 cm wide by 50 cm
 
-        encoderDrive(DRIVE_SPEED,202,  202, 202, 202,2);  // S1: Forward 47 cm with 5 Sec timeout
-        encoderDrive(STRAFE_SPEED,   -152.375, 152.375, 152.375,-152.375,4);  // S2: Turn Right 12 cm with 4 Sec timeout
-        encoderDrive(DRIVE_SPEED, 30.475, 30.475, 30.475,30.475,4);  // S3: Reverse 24 cm with 4 Sec timeout
+        ActivateTransfer();
+        ActivateShoot();
+        sleep(5000);
+
+        encoderDrive(DRIVE_SPEED,-50.95,  -50.95, -50.95, -50.95,3);  // S1: Forward 47 cm with 5 Sec timeout
+        encoderDrive(STRAFE_SPEED,   130.375, -130.375, -130.375,130.375,3);  // S2: Turn Right 12 cm with 4 Sec timeout
+
+        ActivateIntake();
+        encoderDrive(DRIVE_SPEED, 50.95, 50.95, 50.95,50.95,2);  // S3: Reverse 24 cm with 4 Sec timeout
+
+        sleep(4000);
+
+        encoderDrive(DRIVE_SPEED,-10,  -10, -10, -10,3);  // S1: Forward 47 cm with 5 Sec timeout
+        encoderDrive(STRAFE_SPEED,  -60.95, 60.95, 60.95,-60.95,3);  // S2: Turn Right 12 cm with 4 Sec timeout
+        encoderDrive(DRIVE_SPEED,-243.8,-243.8,-243.8,-243.8,2);
+        encoderDrive(STRAFE_SPEED, 60.95,-60.95,-60.95,60.95,1);
 
         telemetry.addData("Path", "Complete");
         telemetry.update();
