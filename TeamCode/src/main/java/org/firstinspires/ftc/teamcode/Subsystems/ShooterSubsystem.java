@@ -19,7 +19,7 @@ public class ShooterSubsystem {
     }
 
     public void setShooterPower(double shooterpower) {
-        ShooterMotor.setPower(shooterpower);
+        ShooterMotor.setPower(ShooterConstants.SHOOTER_POWER);
     }
     public void stop(){
         ShooterMotor.setPower(0);

@@ -5,6 +5,7 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.Ground.IntakeConstants;
+import org.firstinspires.ftc.teamcode.Ground.ShooterConstants;
 import org.firstinspires.ftc.teamcode.Subsystems.DriveSubsystem;
 import org.firstinspires.ftc.teamcode.Subsystems.Robot;
 
@@ -34,15 +35,18 @@ public class MegabyteCodeTest extends LinearOpMode {
 
 
             }
+
             if (gamepad1.left_trigger > 0.2) {
                 robot.intake.setPower(IntakeConstants.INTAKE_MOTOR_POWER);
                 robot.transfer.activateIntakeTransfer();
             }
 
 
-            if (gamepad1.right_trigger > 0.2) {
-                robot.shooter.setShooterPower(0.7);
+            if (gamepad1.right_trigger > 0.3) {
+                robot.shooter.setShooterPower(ShooterConstants.SHOOTER_POWER);
 
+            } else {
+                robot.shooter.stop();
             }
 
             if (robot.shooter.getRPM() > 2600) {
@@ -51,10 +55,8 @@ public class MegabyteCodeTest extends LinearOpMode {
             }
 
 
-            robot.transfer.CLOSE();
             robot.intake.stop();
             robot.transfer.stopTransfer();
-            robot.shooter.stop();
 
 
             if (gamepad1.x) {

@@ -6,6 +6,7 @@ import static org.firstinspires.ftc.teamcode.Ground.TransferConstants.TRANSFER_R
 import static org.firstinspires.ftc.teamcode.Ground.TransferConstants.TRANSFER_SHOOTPOWER;
 
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
@@ -24,8 +25,8 @@ public class TransferSubsystem {
         leftServo = hw.get(Servo.class, "transferservo");
         motor = hw.get(DcMotor.class, "transfer");
 
-
-        leftServo.setDirection(Servo.Direction.REVERSE);
+motor.setDirection(DcMotorSimple.Direction.REVERSE);
+        leftServo.setDirection(Servo.Direction.FORWARD);
 
 
     }
