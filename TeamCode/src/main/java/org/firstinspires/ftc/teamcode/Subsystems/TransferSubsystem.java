@@ -13,19 +13,19 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 import org.firstinspires.ftc.teamcode.Ground.TransferConstants;
 
 public class TransferSubsystem {
-    public static final double SERVO_CLOSE = 0;
-    public static final double SERVO_OPEN = 300;
-    private final Servo leftServo;
+    public static double SERVO_CLOSE = 160;
+    public static double SERVO_OPEN = 200;
+    private final Servo servo;
 
     private final DcMotor motor;
 
     private ElapsedTime runtime = new ElapsedTime();
     public TransferSubsystem(HardwareMap hw) {
-        leftServo = hw.get(Servo.class, "transferservo");
+        servo = hw.get(Servo.class, "tservo");
         motor = hw.get(DcMotor.class, "transfer");
 
-
-        leftServo.setDirection(Servo.Direction.REVERSE);
+motor.setDirection(DcMotor.Direction.REVERSE);
+        servo.setDirection(Servo.Direction.FORWARD);
 
 
     }
@@ -33,9 +33,7 @@ public class TransferSubsystem {
     public void activateIntakeTransfer() {
         motor.setPower(TRANSFER_INTAKEPOWER);
     }
-    public void resetServo() {
-        setPositionDegrees(0);
-    }
+    public void resetServo() {CLOSE();}
 
 
     public void activateShootTransfer() {
@@ -55,15 +53,18 @@ public class TransferSubsystem {
 
         double pos = Math.max(0.0,
                 Math.min(1.0,degrees/ TransferConstants.SERVO_MAX));
-        leftServo.setPosition(pos);
+        servo.setPosition(pos);
     }
 
     public void OPEN() {
 
-        setPositionDegrees(TransferConstants.SERVO_OPEN);
+        setPositionDegrees(SERVO_OPEN);
 
     }
-    public void CLOSE(){ setPositionDegrees(TransferConstants.SERVO_CLOSE);}
+    public void CLOSE(){ setPositionDegrees(SERVO_CLOSE);}
 
+    public double getServoPosition(){
+        return servo.getPosition();
+    }
 
 }

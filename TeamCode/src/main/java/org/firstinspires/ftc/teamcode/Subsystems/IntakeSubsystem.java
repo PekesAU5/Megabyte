@@ -27,6 +27,8 @@ public class IntakeSubsystem {
         intakeMotor.setDirection(DcMotorSimple.Direction.REVERSE);
 
         leftflowerServo.setDirection(Servo.Direction.REVERSE);
+        rightflowerServo.setDirection(Servo.Direction.FORWARD);
+
 
         leftflowerServo.scaleRange(0, 1);
         rightflowerServo.scaleRange(0, 1);
@@ -52,8 +54,9 @@ public class IntakeSubsystem {
         setPositionDegrees(0, rightflowerServo);
     }
     public void DOWN(){
-        setPositionDegrees(90, leftflowerServo);
-        setPositionDegrees(90, rightflowerServo);
+
+        setPositionDegrees(160, leftflowerServo);
+        setPositionDegrees(160, rightflowerServo);
     }
     public void stop(){ intakeMotor.setPower(0); }
 }

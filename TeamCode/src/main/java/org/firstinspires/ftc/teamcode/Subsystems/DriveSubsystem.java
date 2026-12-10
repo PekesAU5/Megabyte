@@ -1,6 +1,9 @@
 package org.firstinspires.ftc.teamcode.Subsystems;
 
+import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.telemetry;
+
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 public class DriveSubsystem {
@@ -17,6 +20,11 @@ public class DriveSubsystem {
         frontRightDrive = hw.get(DcMotor.class, "fr");
         backRightDrive = hw.get(DcMotor.class,"br");
 
+     //   frontLeftDrive.setDirection(DcMotor.Direction.FORWARD);
+        // frontRightDrive.setDirection(DcMotor.Direction.REVERSE);
+        // backLeftDrive.setDirection(DcMotor.Direction.FORWARD);
+//        backRightDrive.setDirection(DcMotor.Direction.REVERSE);
+
         frontLeftDrive.setDirection(DcMotor.Direction.FORWARD);
         frontRightDrive.setDirection(DcMotor.Direction.REVERSE);
         backLeftDrive.setDirection(DcMotor.Direction.FORWARD);
@@ -25,7 +33,7 @@ public class DriveSubsystem {
         for (DcMotor m : motors()) {
             m.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         }
-        setRunMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        setRunMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
     }
 
     private DcMotor[] motors() {
@@ -54,6 +62,8 @@ public class DriveSubsystem {
         frontRightDrive.setPower(frDrive);
         backLeftDrive.setPower(blDrive);
         backRightDrive.setPower(brDrive);
+
+
     }
 
     public void stop() {

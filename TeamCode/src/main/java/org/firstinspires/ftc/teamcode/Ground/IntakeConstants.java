@@ -7,7 +7,7 @@ public class IntakeConstants {
 
 
     public static final double SERVO_UP = 0;
-    public static final double SERVO_DOWN = 88;
+    public static final double SERVO_DOWN = 92;
     public static final double SERVO_MAX = 300;
 
 
