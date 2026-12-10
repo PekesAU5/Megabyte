@@ -9,7 +9,7 @@ import org.firstinspires.ftc.teamcode.Ground.IntakeConstants;
 import org.firstinspires.ftc.teamcode.Ground.ShooterConstants;
 import org.firstinspires.ftc.teamcode.Subsystems.Robot;
 
-@Autonomous (name ="AutonomousTest", group = "LinearOpMode")
+@Autonomous (name ="AutonomousGardenBlue", group = "LinearOpMode")
 public class AutonomousTest extends LinearOpMode {
 
     private DcMotor frontLeftDrive = null;
@@ -27,19 +27,21 @@ public class AutonomousTest extends LinearOpMode {
 
      */
     private ElapsedTime runtime = new ElapsedTime();
-    Robot robot= new Robot(hardwareMap);
+    private Robot robot = null; // Keep null here!
 
     static final double COUNTS_PER_MOTOR_REV = 537.7;   // goBILDA 5203, 19.2:1 (includes the gearbox)
     static final double DRIVE_GEAR_REDUCTION = 1.0;     // only change if you add gears/belts after the motor
     static final double WHEEL_DIAMETER_CM = 9.6;        // 96 mm wheel
     static final double TICKS_PER_CM =
             (COUNTS_PER_MOTOR_REV * DRIVE_GEAR_REDUCTION) / (Math.PI * WHEEL_DIAMETER_CM);
-    static final double DRIVE_SPEED = 0.6;
+    static final double DRIVE_SPEED = 0.4;
     static final double TURN_SPEED = 0.5;
-    static final double STRAFE_SPEED= 0.6;
+    static final double STRAFE_SPEED= 0.4;
 
     @Override
     public void runOpMode(){
+        robot = new Robot(hardwareMap); // Initialize here while hardwareMap is valid
+
         frontRightDrive = hardwareMap.get(DcMotor.class, "fr");
         backRightDrive = hardwareMap.get(DcMotor.class, "br");
         frontLeftDrive = hardwareMap.get(DcMotor.class, "fl");
@@ -72,9 +74,6 @@ public class AutonomousTest extends LinearOpMode {
         backRightDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
 
-
-
-
         telemetry.addData("Starting at",  "%7d :%7d",
                 frontLeftDrive.getCurrentPosition(),
                 frontRightDrive.getCurrentPosition(),
@@ -82,10 +81,8 @@ public class AutonomousTest extends LinearOpMode {
                 backRightDrive.getCurrentPosition());
 
         telemetry.update();
-
         // Wait for the game to start (driver presses START)
         waitForStart();
-
         // Step through each leg of the path,
         // Note: Reverse movement is obtained by setting a negative distance (not speed)
         // TILES: 24 in. by 24 in. by 0.59 in. (60.95 cm by 60.95 cm by 1.50 cm)
@@ -93,24 +90,42 @@ public class AutonomousTest extends LinearOpMode {
         // ALLIANCE AREA: 97 in. (246.40 cm) wide by 54 in. (137.15 cm)
         // LOADING ZONE: 23 in. (58.40 cm) wide by 11 in. (27.95 cm)
         // GARDEN: 23 in. (58.40 cm) by 2 in. (5.10 cm) wide
+        // ROBOT SIZES: 44 cm wide by 50 cm
+        StopTransfer();
 
-        encoderDrive(DRIVE_SPEED,202,  202, 202, 202,2);  // S1: Forward 47 cm with 5 Sec timeout
-        encoderDrive(STRAFE_SPEED,   -152.375, 152.375, 152.375,-152.375,4);  // S2: Turn Right 12 cm with 4 Sec timeout
-        encoderDrive(DRIVE_SPEED, 30.475, 30.475, 30.475,30.475,4);  // S3: Reverse 24 cm with 4 Sec timeout
+        ActivateShoot();
 
+        ActivateTransfer();
+
+        sleep(5000);
+
+        StopShooter();
+
+        encoderDrive(DRIVE_SPEED,50.95,  50.95, 50.95, 50.95,3);  // S1: Forward 50.95 cm with 3 Sec timeout
+        encoderDrive(STRAFE_SPEED,   -130.375,  130.375, 130.375,-130.375,3);  // S2: strafe left, 3 sec timeout
+
+        ActivateIntake();
+        sleep(2000);
+        encoderDrive(DRIVE_SPEED, -45.95, -45.95, -45.95,-45.95,2);  // S3: Reverse 45.95 cm with 2 Sec timeout
+        //cambiar los timeoutS
+        //modificar STRAFE
+
+        StopTransfer();
+
+        encoderDrive(DRIVE_SPEED,10,  10, 10, 10,2);  // S1: Forward 10 cm with 2 Sec timeout
+        encoderDrive(STRAFE_SPEED,  65.95, -60.95, -60.95,65.95,3);  // S2: Turn Right 12 cm with 4 Sec timeout
+        encoderDrive(DRIVE_SPEED,243.8,243.8,243.8,243.8,4);
+        encoderDrive(STRAFE_SPEED, -70.95,70.95,70.95,- 70.95,1);
+
+        sleep(6000);
         telemetry.addData("Path", "Complete");
         telemetry.update();
         sleep(1000);  // pause to display final telemetry message.
 
-        ActivateShoot();
-        sleep(2000);
-        ActivateTransfer();
-        sleep(4000 );
-
     }
 
     /*
-     *  Method to perform a relative move, based on encoder counts.
+*  Method to perform a relative move, based on encoder counts.                                                                                                                                                              `
      *  Encoders are not reset as the move is based on the current position.
      *  Move will stop if any of three conditions occur:
      *  1) Move gets to the desired position
@@ -191,18 +206,30 @@ public class AutonomousTest extends LinearOpMode {
     }
     public void ActivateShoot(){
 
-        robot.shooter.setShooterPower(ShooterConstants.SHOOTER_POWER);
+        robot.shooter.setShooterPower(1.0);
     }
     public void ActivateTransfer(){
 
         robot.transfer.OPEN();
         robot.transfer.activateShootTransfer();
     }
+
     public void ActivateIntake(){
 
         robot.intake.UP();
         robot.intake.in(IntakeConstants.INTAKE_MOTOR_POWER);
     }
+    public void StopTransfer(){
+        robot.transfer.stopTransfer();
+    }
+    public void StopShooter(){
+        robot.shooter.stop();
+    }
+
+    public void StopIntake(){
+        robot.intake.stop();
+    }
 
 
-}
+
+    }
