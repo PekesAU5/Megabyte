@@ -98,7 +98,7 @@ public class MegabyteCodeTest extends LinearOpMode {
         // Intake
         robot.intake.setPower(reverse ? IntakeConstants.INTAKE_REVERSE_POWER : intake ? IntakeConstants.INTAKE_MOTOR_POWER : 0);
         if (readyToShoot) {
-
+            robot.transfer.CLOSE();
             robot.transfer.activateShootTransfer();
         } else if (reverse) {
             robot.transfer.reverseTransfer();
